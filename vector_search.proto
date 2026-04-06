@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package vectorsearch;
+
+message SearchRequest {
+    repeated float query_vectors = 1; // Flattened array (e.g., 10,000 * 128 floats)
+    int32 num_queries = 2;            
+    int32 top_k = 3;                  
+}
+
+message Neighbor {
+    int64 id = 1;       
+    float distance = 2; 
+}
+
+message SearchResponse {
+    repeated Neighbor neighbors = 1; // Flattened array of N * top_k results
+    double worker_latency_ms = 2;    
+}
+
+service VectorSearchService {
+    rpc Search (SearchRequest) returns (SearchResponse);
+}

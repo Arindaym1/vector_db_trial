@@ -1,0 +1,4 @@
+build/
+*.fvecs
+*.index
+*.pem
